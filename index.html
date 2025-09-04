@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字标 ❤️ 晕晕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                        }
+                    },
+                    fontFamily: {
+                        romantic: ['Dancing Script', 'cursive', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'heart-beat': 'heartBeat 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        heartBeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '14%': { transform: 'scale(1.1)' },
+                            '28%': { transform: 'scale(1)' },
+                            '42%': { transform: 'scale(1.1)' },
+                            '70%': { transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .heart {
+                position: absolute;
+                transform: rotate(45deg);
+                animation: float 6s ease-in-out infinite;
+            }
+            .heart:before, .heart:after {
+                content: '';
+                position: absolute;
+                border-radius: 50%;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-love-100 to-love-200 min-h-screen overflow-x-hidden">
+    <!-- 心型粒子容器 -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- 主内容 -->
+    <div class="relative z-10 container mx-auto px-4 py-12 max-w-5xl">
+        <!-- 标题区域 -->
+        <header class="text-center mb-16 animate-float">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-romantic font-bold text-love-700 mb-4 text-shadow-lg">
+                字标 ❤️ 晕晕
+            </h1>
+            <p class="text-[clamp(1.2rem,4vw,2rem)] font-romantic text-love-600 animate-pulse-slow">
+                你是我生命中最美的遇见
+            </p>
+        </header>
+
+        <!-- 情书卡片 -->
+        <div class="bg-white/80 bg-blur rounded-3xl shadow-2xl p-8 mb-16 transform transition-all duration-500 hover:shadow-love-300/30 hover:scale-[1.01]">
+            <div class="font-romantic text-[clamp(1.5rem,5vw,2.5rem)] text-love-700 mb-6 text-center">给我最爱的晕晕</div>
+            <div class="text-gray-700 leading-relaxed text-lg space-y-4">
+                <p>亲爱的晕晕：</p>
+                <p>每当我想起你，心里就像有无数颗小爱心在跳动。你的笑容比阳光还要灿烂，你的声音比任何音乐都动听。</p>
+                <p>和你在一起的每一天，都是我生命中最珍贵的时光。无论是一起看电影的夜晚，还是手牵手散步的午后，只要有你在身边，一切都变得那么美好。</p>
+                <p>你知道吗？我最大的愿望就是能一直这样陪着你，走过人生的每一个春夏秋冬，分享生活中的喜怒哀乐。</p>
+                <p class="text-right mt-8">永远爱你的，字标</p>
+            </div>
+        </div>
+
+        <!-- 我们的回忆 -->
+        <div class="mb-16">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-romantic text-love-700 mb-8 text-center">我们的美好回忆</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 回忆照片1 -->
+                <div class="rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl group">
+                    <img src="https://picsum.photos/id/1025/600/400" alt="浪漫的风景照片，象征与晕晕在一起的美好时光" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="p-4 bg-white/90">
+                        <p class="font-romantic text-xl text-love-600">第一次约会</p>
+                        <p class="text-gray-600 text-sm">那个阳光明媚的午后，我永远不会忘记</p>
+                    </div>
+                </div>
+                
+                <!-- 回忆照片2 -->
+                <div class="rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl group">
+                    <img src="https://picsum.photos/id/1060/600/400" alt="温馨的餐厅照片，象征与晕晕一起用餐的浪漫时刻" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="p-4 bg-white/90">
+                        <p class="font-romantic text-xl text-love-600">一起看日落</p>
+                        <p class="text-gray-600 text-sm">夕阳下的你，美得让我心动</p>
+                    </div>
+                </div>
+                
+                <!-- 回忆照片3 -->
+                <div class="rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl group">
+                    <img src="https://picsum.photos/id/1068/600/400" alt="牵手的照片，象征与晕晕之间的亲密关系" class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="p-4 bg-white/90">
+                        <p class="font-romantic text-xl text-love-600">雨中漫步</p>
+                        <p class="text-gray-600 text-sm">即使下雨，有你在身边也很温暖</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 爱情进度 -->
+        <div class="bg-white/80 bg-blur rounded-3xl shadow-xl p-8 mb-16">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-romantic text-love-700 mb-8 text-center">我们的爱情进度</h2>
+            <div class="w-full bg-gray-200 rounded-full h-6 mb-8">
+                <div class="bg-gradient-to-r from-love-400 to-love-600 h-6 rounded-full" style="width: 75%"></div>
+            </div>
+            <div class="text-center text-gray-700">
+                <p class="text-xl">我们已经一起走过了 <span class="text-love-600 font-bold">258</span> 天</p>
+                <p class="mt-2">但这仅仅是开始，我们的故事还有很长很长...</p>
+            </div>
+        </div>
+
+        <!-- 爱情宣言 -->
+        <div class="text-center mb-16">
+            <div class="inline-block relative">
+                <i class="fa fa-heart text-love-500 absolute -left-6 top-1/2 -translate-y-1/2 text-2xl animate-heart-beat"></i>
+                <p class="font-romantic text-[clamp(1.5rem,4vw,2.5rem)] text-love-800 px-12">
+                    我会用一生的时间来证明，我有多爱你
+                </p>
+                <i class="fa fa-heart text-love-500 absolute -right-6 top-1/2 -translate-y-1/2 text-2xl animate-heart-beat"></i>
+            </div>
+        </div>
+
+        <!-- 互动区域 -->
+        <div class="text-center mb-16">
+            <button id="love-button" class="bg-love-500 hover:bg-love-600 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg transform transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-love-300">
+                <i class="fa fa-heart mr-2"></i>点击查看我的爱意
+            </button>
+            <div id="love-message" class="mt-8 hidden">
+                <div class="bg-white/90 bg-blur rounded-2xl p-6 inline-block shadow-xl">
+                    <p class="font-romantic text-[clamp(1.5rem,5vw,3rem)] text-love-700">
+                        晕晕，我爱你胜过一切！
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <footer class="text-center text-gray-600 mt-20 pb-8">
+            <p>用❤️制作，献给我最爱的晕晕</p>
+            <p class="mt-2">字标永远爱你</p>
+        </footer>
+    </div>
+
+    <script>
+        // 创建心型粒子
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartCount = window.innerWidth < 768 ? 20 : 40;
+            
+            // 清除已有的心型
+            container.innerHTML = '';
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // 随机大小
+                const size = Math.random() * 20 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.backgroundColor = getRandomLoveColor();
+                
+                // 伪元素创建心形
+                heart.style:before = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: -${size / 2}px;
+                    left: 0;
+                    background-color: inherit;
+                `;
+                heart.style:after = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    top: 0;
+                    left: -${size / 2}px;
+                    background-color: inherit;
+                `;
+                
+                // 随机位置
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.top = `${Math.random() * 100}vh`;
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 10;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                // 随机透明度
+                heart.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                // 添加到容器
+                container.appendChild(heart);
+                
+                // 自动移除并重新创建以实现流动效果
+                setTimeout(() => {
+                    container.removeChild(heart);
+                    // 短暂延迟后重新创建一个新的心形
+                    setTimeout(() => {
+                        createHeart(container);
+                    }, Math.random() * 1000);
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // 创建单个心形
+        function createHeart(container) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // 随机大小
+            const size = Math.random() * 20 + 10;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.backgroundColor = getRandomLoveColor();
+            
+            // 伪元素创建心形
+            heart.style:before = `
+                width: ${size}px;
+                height: ${size}px;
+                top: -${size / 2}px;
+                left: 0;
+                background-color: inherit;
+            `;
+            heart.style:after = `
+                width: ${size}px;
+                height: ${size}px;
+                top: 0;
+                left: -${size / 2}px;
+                background-color: inherit;
+            `;
+            
+            // 随机位置（从右侧进入）
+            heart.style.left = '105vw';
+            heart.style.top = `${Math.random() * 100}vh`;
+            
+            // 随机动画延迟和持续时间
+            const delay = 0;
+            const duration = Math.random() * 10 + 10;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.animationDuration = `${duration}s`;
+            
+            // 添加水平移动动画
+            heart.style.animation = `float ${duration}s ease-in-out infinite, drift ${duration}s linear forwards`;
+            
+            // 随机透明度
+            heart.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            // 添加到容器
+            container.appendChild(heart);
+            
+            // 设置漂移动画
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes drift {
+                    0% { transform: rotate(45deg) translateX(0); }
+                    100% { transform: rotate(45deg) translateX(-120vw); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // 自动移除
+            setTimeout(() => {
+                container.removeChild(heart);
+                // 短暂延迟后重新创建
+                setTimeout(() => {
+                    createHeart(container);
+                }, Math.random() * 2000);
+            }, duration * 1000);
+        }
+        
+        // 获取随机的爱情色系颜色
+        function getRandomLoveColor() {
+            const colors = [
+                '#f43f5e', // love-500
+                '#fb7185', // love-400
+                '#fda4af', // love-300
+                '#e11d48', // love-600
+                '#be123c', // love-700
+                '#ffc2d1', // 浅粉色
+                '#ff8fab'  // 中粉色
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // 按钮交互
+        document.getElementById('love-button').addEventListener('click', function() {
+            const message = document.getElementById('love-message');
+            message.classList.toggle('hidden');
+            
+            // 点击时创建额外的心形
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createHeart(container);
+                }, i * 100);
+            }
+        });
+        
+        // 页面加载完成后创建心形粒子
+        window.addEventListener('load', createHearts);
+        
+        // 窗口大小改变时重新创建心形粒子
+        window.addEventListener('resize', createHearts);
+    </script>
+</body>
+</html>
